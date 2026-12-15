@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8155
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.furleathercoordisco8155.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8155")
+  (:iri-base "https://itonami.cloud/ns/fur-leather-coord-isco-8155#")
+
+  (class :fur-leather-coord-isco-8155/OperatorCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:fur-leather-coord-isco-8155/DomainGovernedArtifact])
+    (:primary-key :fur-leather-coord-isco-8155/entityId)
+    (:required [:fur-leather-coord-isco-8155/entityId :fur-leather-coord-isco-8155/crewName :fur-leather-coord-isco-8155/shiftCode :fur-leather-coord-isco-8155/headcount :fur-leather-coord-isco-8155/certificationLevel])
+    (:invariant "The actor must traverse :intake -> :advise -> :govern -> :decide -> :commit without skipping the :govern stage.")
+    (:meaning "governed-actor"))
+
+  (class :fur-leather-coord-isco-8155/MachineTask
+    (:extends [:kotoba/Resource])
+    (:implements [:fur-leather-coord-isco-8155/DomainGovernedArtifact])
+    (:primary-key :fur-leather-coord-isco-8155/entityId)
+    (:required [:fur-leather-coord-isco-8155/entityId :fur-leather-coord-isco-8155/taskCode :fur-leather-coord-isco-8155/estimatedDurationMinutes :fur-leather-coord-isco-8155/priorityRank :fur-leather-coord-isco-8155/isCompleted :fur-leather-coord-isco-8155/lastUpdated])
+    (:invariant "Advisor output must be produced before the governor stage and must not mutate committed state.")
+    (:meaning "advisory-node"))
+
+  (class :fur-leather-coord-isco-8155/SupplyChainOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:fur-leather-coord-isco-8155/DomainGovernedArtifact])
+    (:primary-key :fur-leather-coord-isco-8155/entityId)
+    (:required [:fur-leather-coord-isco-8155/entityId :fur-leather-coord-isco-8155/orderNumber :fur-leather-coord-isco-8155/materialType :fur-leather-coord-isco-8155/quantity :fur-leather-coord-isco-8155/unitCost :fur-leather-coord-isco-8155/dueDate])
+    (:invariant "No decision may reach :commit unless the governor returns :ok? true for all active policies.")
+    (:meaning "governance-gate"))
+
+  (class :fur-leather-coord-isco-8155/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:fur-leather-coord-isco-8155/DomainGovernedArtifact])
+    (:primary-key :fur-leather-coord-isco-8155/entityId)
+    (:required [:fur-leather-coord-isco-8155/entityId :fur-leather-coord-isco-8155/policyName :fur-leather-coord-isco-8155/policyCategory :fur-leather-coord-isco-8155/isEnforced :fur-leather-coord-isco-8155/thresholdValue :fur-leather-coord-isco-8155/lastModified])
+    (:invariant "All state transitions must be persisted through the store before any downstream node reads them.")
+    (:meaning "state-store"))
+
+  (class :fur-leather-coord-isco-8155/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:fur-leather-coord-isco-8155/DomainGovernedArtifact])
+    (:primary-key :fur-leather-coord-isco-8155/entityId)
+    (:required [:fur-leather-coord-isco-8155/entityId :fur-leather-coord-isco-8155/pipelineStage :fur-leather-coord-isco-8155/decisionOutcome :fur-leather-coord-isco-8155/actorNodeId :fur-leather-coord-isco-8155/occurredAt :fur-leather-coord-isco-8155/isVerified])
+    (:invariant "Every MachineTask.taskCode must resolve to a valid ISCO-08 8155 sub-category.")
+    (:meaning "classification-reference"))
+
+  (class :fur-leather-coord-isco-8155/PlantFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:fur-leather-coord-isco-8155/DomainGovernedArtifact])
+    (:primary-key :fur-leather-coord-isco-8155/entityId)
+    (:required [:fur-leather-coord-isco-8155/entityId :fur-leather-coord-isco-8155/facilityCode :fur-leather-coord-isco-8155/region :fur-leather-coord-isco-8155/maxDailyCapacity :fur-leather-coord-isco-8155/operatingHours :fur-leather-coord-isco-8155/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical fur and leather preparing plant location with associated scheduling capacity."))
+
+  (relation :fur-leather-coord-isco-8155/crewAssignedTasks
+    (:from :fur-leather-coord-isco-8155/OperatorCrew)
+    (:to :fur-leather-coord-isco-8155/MachineTask)
+    (:foreign-key :fur-leather-coord-isco-8155/entityId))
+
+  (relation :fur-leather-coord-isco-8155/taskConsumesOrder
+    (:from :fur-leather-coord-isco-8155/MachineTask)
+    (:to :fur-leather-coord-isco-8155/SupplyChainOrder)
+    (:foreign-key :fur-leather-coord-isco-8155/entityId))
+
+  (relation :fur-leather-coord-isco-8155/governorEnforcesPolicy
+    (:from :fur-leather-coord-isco-8155/GovernorPolicy)
+    (:to :fur-leather-coord-isco-8155/AuditLedgerEntry)
+    (:foreign-key :fur-leather-coord-isco-8155/entityId))
+
+  (relation :fur-leather-coord-isco-8155/facilityHostsCrew
+    (:from :fur-leather-coord-isco-8155/PlantFacility)
+    (:to :fur-leather-coord-isco-8155/OperatorCrew)
+    (:foreign-key :fur-leather-coord-isco-8155/entityId))
+
+  (relation :fur-leather-coord-isco-8155/orderFulfillsFacility
+    (:from :fur-leather-coord-isco-8155/SupplyChainOrder)
+    (:to :fur-leather-coord-isco-8155/PlantFacility)
+    (:foreign-key :fur-leather-coord-isco-8155/entityId))
+
+  (action :fur-leather-coord-isco-8155/register-operator-crew
+    (:target :fur-leather-coord-isco-8155/OperatorCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new operator crew record with shift assignment and certification level."))
+
+  (action :fur-leather-coord-isco-8155/assign-machine-task
+    (:target :fur-leather-coord-isco-8155/MachineTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a machine task with priority ranking and estimated duration."))
+
+  (action :fur-leather-coord-isco-8155/submit-supply-order
+    (:target :fur-leather-coord-isco-8155/SupplyChainOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new raw-material or finished-goods order into the scheduling pipeline."))
+
+  (action :fur-leather-coord-isco-8155/enforce-governor-policy
+    (:target :fur-leather-coord-isco-8155/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggle enforcement state or adjust threshold for a governance policy."))
+
+  (action :fur-leather-coord-isco-8155/record-audit-entry
+    (:target :fur-leather-coord-isco-8155/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable ledger entry capturing a pipeline stage decision."))
+
+  (action :fur-leather-coord-isco-8155/activate-plant-facility
+    (:target :fur-leather-coord-isco-8155/PlantFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set a facility to active status and configure daily capacity and operating hours."))
+
+)
