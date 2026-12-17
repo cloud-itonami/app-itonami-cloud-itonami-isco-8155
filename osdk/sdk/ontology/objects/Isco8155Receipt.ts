@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MachineTask } from './MachineTask.js';
-import type { PlantFacility } from './PlantFacility.js';
+import type { Isco8155SchemeEntry } from './Isco8155SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplyChainOrder {
+export namespace Isco8155Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dueDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'materialType'
-    | 'orderNumber'
-    | 'quantity'
-    | 'unitCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly consumingTasks: $SingleLinkAccessor<MachineTask>;
-    readonly fulfilledAtFacilities: PlantFacility.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8155SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace SupplyChainOrder {
     /**
      *   property status: active
      *
-     *   display name: 'DueDate'
-     */
-    readonly dueDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace SupplyChainOrder {
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly orderNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCost'
+     *   display name: 'RootCid'
      */
-    readonly unitCost: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace SupplyChainOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplyChainOrder, SupplyChainOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8155Receipt, Isco8155Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyChainOrder.Props = keyof SupplyChainOrder.Props,
-  > = $Osdk.Instance<SupplyChainOrder, OPTIONS, K>;
+    K extends keyof Isco8155Receipt.Props = keyof Isco8155Receipt.Props,
+  > = $Osdk.Instance<Isco8155Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyChainOrder.Props = keyof SupplyChainOrder.Props,
+    K extends keyof Isco8155Receipt.Props = keyof Isco8155Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplyChainOrder extends $ObjectTypeDefinition {
+export interface Isco8155Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplyChainOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8155Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplyChainOrder.ObjectSet;
-    props: SupplyChainOrder.Props;
-    linksType: SupplyChainOrder.Links;
-    strictProps: SupplyChainOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SupplyChainOrder';
-    description: 'A raw-material or finished-goods order tracked through the plant scheduling pipeline.';
-    displayName: 'Supply Chain Order';
+    objectSet: Isco8155Receipt.ObjectSet;
+    props: Isco8155Receipt.Props;
+    linksType: Isco8155Receipt.Links;
+    strictProps: Isco8155Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8155Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8155.';
+    displayName: 'ISCO-8155 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface SupplyChainOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consumingTasks: $ObjectMetadata.Link<MachineTask, false>;
-      fulfilledAtFacilities: $ObjectMetadata.Link<PlantFacility, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8155SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface SupplyChainOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DueDate'
-       */
-      dueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface SupplyChainOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'OntologyVerificationState'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderNumber'
+       *   display name: 'ReceiptId'
        */
-      orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCost'
+       *   display name: 'RootCid'
        */
-      unitCost: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface SupplyChainOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplyChainOrder';
+    rid: 'ri.Isco8155Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplyChainOrder = {
+export const Isco8155Receipt = {
   type: 'object',
-  apiName: 'SupplyChainOrder',
+  apiName: 'Isco8155Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplyChainOrder',
+    rid: 'ri.Isco8155Receipt',
   },
-} satisfies SupplyChainOrder & { internalDoNotUseMetadata: { rid: string } } as SupplyChainOrder;
+} satisfies Isco8155Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8155Receipt;
